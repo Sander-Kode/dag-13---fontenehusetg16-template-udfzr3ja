@@ -11,12 +11,37 @@ img {
   max-width: 100%;
 }
 
+/* BODY */
+.body {
+  display: grid;
+  grid-template-areas: 
+   "header  header  header"
+   "aside   main    main"
+   "aside   footer  footer"
+  ;
+}
+
 /* -- HEADER -- */
 .header {
+  /* Flex metoden
+  display: flex;
+  justify-content: space-between; */
+
+  /* Grid area metoden  */
+  display: grid;
+  grid-template-areas:"logo     headerNav" ;
+  justify-content: space-between;
+
+  
+  
+  grid-area: header;
   padding: 0 8px;
   border-bottom: 1px solid #bb010bff;
 }
 
+.headerNav{
+  grid-area: headerNav;
+}
 .logo {
   font-size: 32px;
   font-weight: bold;
@@ -25,12 +50,15 @@ img {
   padding: 10px;
   margin: 10px;
   width: 40px;
+  grid-area: logo;
 }
 
 .navList {
+  display: flex;
   list-style-type: none;
   padding-inline-start: 0;
-  gap: 16px;
+  gap: 8px;
+  
 }
 
 .navLink {
@@ -38,12 +66,75 @@ img {
 }
 
 /* -- MAIN -- */
+.main{
+  grid-area: main;
+}
 
+.section {
+  height: 100vh;
+}
+
+.about {
+  display: grid;
+  grid-template-areas: 
+  "aboutImg aboutHeading"
+  "aboutImg aboutText"
+  ;
+
+  
+
+
+}
+
+.aboutImg {
+  grid-area: aboutImg;
+
+}
+
+.aboutHeading {
+  grid-area: aboutHeading;
+
+}
+
+.aboutText {
+  grid-area: aboutText;
+}
+
+.projects {
+  display: grid;
+  grid-template-rows: ;
+
+  grid-template-areas: "pCard1   pCard2   pCard3";
+}
+
+.pCard1 {
+ grid-area: pCard1;
+}
+
+.pCard2 {
+ grid-area: pCard2;
+}
+
+.pCard3 {
+  grid-area: pCard3;
+
+}
 /* -- FOOTER -- */
 .footer {
+  grid-area: footer;
   border-top: 1px solid black;
 }
 
 /* -- MEDIA -- */
 @media (max-width: 769px) {
+  .projects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 426px) {
+  .projects {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  
 }
